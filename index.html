@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Dương Quốc Huy - AI Student Portfolio">
+    <meta name="author" content="Dương Quốc Huy">
+    
+    <title>DƯƠNG QUỐC HUY // AI PORTFOLIO</title>
+    
+    <!-- Open Graph -->
+    <meta property="og:title" content="DƯƠNG QUỐC HUY // AI PORTFOLIO">
+    <meta property="og:description" content="Artificial Intelligence Student at VNU">
+    <meta property="og:type" content="website">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- ========== HACKER INTRO OVERLAY ========== -->
+    <div id="intro-overlay" class="intro-overlay" aria-hidden="true">
+        <!-- Matrix rain canvas -->
+        <canvas id="matrix-canvas" class="matrix-canvas"></canvas>
+
+        <!-- CRT scanlines intensified for intro -->
+        <div class="intro-scanlines"></div>
+
+        <!-- Terminal content -->
+        <div class="intro-terminal">
+            <div class="intro-header-bar">
+                <span class="intro-dot intro-dot--red"></span>
+                <span class="intro-dot intro-dot--yellow"></span>
+                <span class="intro-dot intro-dot--green"></span>
+                <span class="intro-title-bar">root@dqh-portfolio:~</span>
+            </div>
+            <div class="intro-body">
+                <div id="intro-lines" class="intro-lines"></div>
+                <div class="intro-cursor">_</div>
+            </div>
+            <!-- Progress bar -->
+            <div class="intro-progress-wrap">
+                <div class="intro-progress-label">DECRYPTING DATA</div>
+                <div class="intro-progress-bar">
+                    <div id="intro-progress-fill" class="intro-progress-fill"></div>
+                </div>
+                <div id="intro-progress-pct" class="intro-progress-pct">0%</div>
+            </div>
+        </div>
+
+        <!-- Skip button -->
+        <button id="intro-skip" class="intro-skip" aria-label="Skip intro">SKIP >>></button>
+    </div>
+
+    <!-- CRT Scanline Overlay -->
+    <div class="crt-overlay" aria-hidden="true"></div>
+    
+    <!-- Noise Overlay -->
+    <div class="noise-overlay" aria-hidden="true"></div>
+    
+    <!-- Skip to Content -->
+    <a href="#main" class="skip-link">Skip to content</a>
+    
+    <!-- Header -->
+    <header class="header">
+        <div class="header-container">
+            <span class="header-logo">DQH</span>
+            <nav class="header-nav">
+                <a href="#about" class="nav-link" data-magnetic>ABOUT</a>
+                <a href="#assignments" class="nav-link" data-magnetic>WORK</a>
+                <a href="https://github.com/DSLucas19" target="_blank" rel="noopener" class="nav-link" data-magnetic>GITHUB</a>
+            </nav>
+        </div>
+    </header>
+    
+    <!-- Main Content -->
+    <main id="main">
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-container">
+                <div class="hero-content" data-speed="1.1">
+                    <h1 class="hero-name">
+                        <span class="hero-name-line">DƯƠNG</span>
+                        <span class="hero-name-line">QUỐC</span>
+                        <span class="hero-name-line">HUY</span>
+                    </h1>
+                    
+                    <div class="hero-subtitle">
+                        <span class="hero-tag">[ ARTIFICIAL INTELLIGENCE ]</span>
+                        <span class="hero-university">UNIVERSITY OF ENGINEERING AND TECHNOLOGY // VNU</span>
+                    </div>
+                    
+                    <a href="#assignments" class="hero-cta" data-magnetic>
+                        <span class="cta-text">VIEW WORK</span>
+                        <span class="cta-arrow">>>></span>
+                    </a>
+                    
+                    <div class="hero-location">
+                        <span class="location-text">HÀ NỘI, VIỆT NAM</span>
+                    </div>
+                </div>
+                
+                <div class="hero-avatar-wrapper">
+                    <div class="hero-avatar-frame">
+                        <img src="ava.png" alt="Dương Quốc Huy" class="hero-avatar-img">
+                        <div class="hero-avatar-scanlines" aria-hidden="true"></div>
+                    </div>
+                    <span class="hero-avatar-label">[ PHOTO ]</span>
+                </div>
+                
+                        <div class="hero-decoration" aria-hidden="true" data-speed="0.5">
+                    <span class="decoration-line"></span>
+                    <span class="decoration-text" data-counter="25022866">25022866</span>
+                </div>
+            </div>
+        </section>
+        
+        <!-- About Section -->
+        <section id="about" class="about">
+            <div class="about-container">
+                <div class="section-header">
+                    <span class="section-tag">>>> ABOUT</span>
+                </div>
+                
+                <div class="about-content">
+                    <div class="about-text">
+                        <div class="about-info">
+                            <div class="info-row">
+                                <span class="info-label">TRƯỜNG:</span>
+                                <span class="info-value">ĐẠI HỌC CÔNG NGHỆ - ĐHQG HÀ NỘI</span>
+                            </div>
+                            <div class="info-row">
+                                <span class="info-label">KHÓA:</span>
+                                <span class="info-value">K70 // AI2</span>
+                            </div>
+                            <div class="info-row">
+                                <span class="info-label">MSV:</span>
+                                <span class="info-value">25022866</span>
+                            </div>
+                        </div>
+                        
+                        <p class="about-paragraph">
+                            Aspiring Data Scientist with passion for machine learning 
+                            and data-driven solutions. Currently building foundation 
+                            through hands-on projects and weekly assignments.
+                        </p>
+                        
+                        <div class="about-dream">
+                            <span class="dream-tag">[ DREAM ]</span>
+                            <span class="dream-text">DATA SCIENTIST</span>
+                        </div>
+                        
+                        <div class="about-links">
+                            <a href="https://github.com/DSLucas19" target="_blank" rel="noopener" class="about-link">
+                                <span class="link-label">GITHUB:</span>
+                                <span class="link-value">DSLucas19</span>
+                            </a>
+                            <a href="https://linkedin.com/in/lucasduong19" target="_blank" rel="noopener" class="about-link">
+                                <span class="link-label">LINKEDIN:</span>
+                                <span class="link-value">lucasduong19</span>
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <div class="about-decoration" aria-hidden="true">
+                        <span class="decoration-bracket">[</span>
+                        <span class="decoration-status">STATUS: ACTIVE</span>
+                        <span class="decoration-bracket">]</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Assignments Section -->
+        <section id="assignments" class="assignments">
+            <div class="assignments-container">
+                <div class="section-header">
+                    <span class="section-tag">>>> WEEKLY ASSIGNMENTS</span>
+                </div>
+                
+                <div class="assignments-grid">
+                    <!-- Week 1 — Featured large card -->
+                    <article class="assignment-card card-featured" data-week="01" data-accent="red">
+                        <div class="card-accent-bar"></div>
+                        <div class="card-top">
+                            <span class="week-label">WEEK</span>
+                            <span class="card-status">COMPLETED</span>
+                        </div>
+                        <div class="week-number-wrap">
+                            <span class="week-number">01</span>
+                        </div>
+                        <div class="card-middle">
+                            <div class="card-topic">
+                                <span class="topic-dot"></span>
+                                <span class="topic-label">INTRODUCTION TO AI</span>
+                            </div>
+                            <div class="card-doc-preview">
+                                <div class="doc-line doc-line-full"></div>
+                                <div class="doc-line doc-line-threequarter"></div>
+                                <div class="doc-line doc-line-half"></div>
+                                <div class="doc-line doc-line-full"></div>
+                                <div class="doc-line doc-line-short"></div>
+                            </div>
+                        </div>
+                        <div class="card-bottom">
+                            <span class="pdf-name">BAITAP1.PDF</span>
+                            <div class="card-actions">
+                                <button class="view-btn" data-pdf="pdfs/BaiTap1_DuongQuocHuy_25022866.pdf" data-title="WEEK 01 // BAITAP1.PDF">
+                                    <span class="btn-text">VIEW</span>
+                                    <span class="btn-arrow">[]</span>
+                                </button>
+                                <a href="pdfs/BaiTap1_DuongQuocHuy_25022866.pdf" download class="download-btn">
+                                    <span class="btn-text">DOWNLOAD</span>
+                                    <span class="btn-arrow">>>></span>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="card-geo card-geo-1" aria-hidden="true"></div>
+                        <div class="card-geo card-geo-2" aria-hidden="true"></div>
+                    </article>
+
+                    <!-- Week 2 -->
+                    <article class="assignment-card" data-week="02" data-accent="coral">
+                        <div class="card-accent-bar"></div>
+                        <div class="card-top">
+                            <span class="week-label">WEEK</span>
+                            <span class="card-status">COMPLETED</span>
+                        </div>
+                        <div class="week-number-wrap">
+                            <span class="week-number">02</span>
+                        </div>
+                        <div class="card-middle">
+                            <div class="card-topic">
+                                <span class="topic-dot"></span>
+                                <span class="topic-label">SEARCH ALGORITHMS</span>
+                            </div>
+                            <div class="card-doc-preview">
+                                <div class="doc-line doc-line-full"></div>
+                                <div class="doc-line doc-line-half"></div>
+                                <div class="doc-line doc-line-threequarter"></div>
+                                <div class="doc-line doc-line-full"></div>
+                            </div>
+                        </div>
+                        <div class="card-bottom">
+                            <span class="pdf-name">BAI2.PDF</span>
+                            <div class="card-actions">
+                                <button class="view-btn" data-pdf="pdfs/Bai2_DuongQuocHuy_25022866.pdf" data-title="WEEK 02 // BAI2.PDF">
+                                    <span class="btn-text">VIEW</span>
+                                    <span class="btn-arrow">[]</span>
+                                </button>
+                                <a href="pdfs/Bai2_DuongQuocHuy_25022866.pdf" download class="download-btn">
+                                    <span class="btn-text">DOWNLOAD</span>
+                                    <span class="btn-arrow">>>></span>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="card-geo card-geo-1" aria-hidden="true"></div>
+                    </article>
+
+                    <!-- Week 3 -->
+                    <article class="assignment-card" data-week="03" data-accent="amber">
+                        <div class="card-accent-bar"></div>
+                        <div class="card-top">
+                            <span class="week-label">WEEK</span>
+                            <span class="card-status">COMPLETED</span>
+                        </div>
+                        <div class="week-number-wrap">
+                            <span class="week-number">03</span>
+                        </div>
+                        <div class="card-middle">
+                            <div class="card-topic">
+                                <span class="topic-dot"></span>
+                                <span class="topic-label">KNOWLEDGE REPRESENTATION</span>
+                            </div>
+                            <div class="card-doc-preview">
+                                <div class="doc-line doc-line-threequarter"></div>
+                                <div class="doc-line doc-line-full"></div>
+                                <div class="doc-line doc-line-short"></div>
+                                <div class="doc-line doc-line-half"></div>
+                            </div>
+                        </div>
+                        <div class="card-bottom">
+                            <span class="pdf-name">BAITAP3.PDF</span>
+                            <div class="card-actions">
+                                <button class="view-btn" data-pdf="pdfs/Baitap3_DuongQuocHuy_25022866.pdf" data-title="WEEK 03 // BAITAP3.PDF">
+                                    <span class="btn-text">VIEW</span>
+                                    <span class="btn-arrow">[]</span>
+                                </button>
+                                <a href="pdfs/Baitap3_DuongQuocHuy_25022866.pdf" download class="download-btn">
+                                    <span class="btn-text">DOWNLOAD</span>
+                                    <span class="btn-arrow">>>></span>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="card-geo card-geo-2" aria-hidden="true"></div>
+                    </article>
+
+                    <!-- Week 4 -->
+                    <article class="assignment-card card-wide" data-week="04" data-accent="cyan">
+                        <div class="card-accent-bar"></div>
+                        <div class="card-top">
+                            <span class="week-label">WEEK</span>
+                            <span class="card-status">COMPLETED</span>
+                        </div>
+                        <div class="week-number-wrap">
+                            <span class="week-number">04</span>
+                        </div>
+                        <div class="card-middle">
+                            <div class="card-topic">
+                                <span class="topic-dot"></span>
+                                <span class="topic-label">LOGIC & REASONING</span>
+                            </div>
+                            <div class="card-doc-preview">
+                                <div class="doc-line doc-line-full"></div>
+                                <div class="doc-line doc-line-full"></div>
+                                <div class="doc-line doc-line-threequarter"></div>
+                                <div class="doc-line doc-line-half"></div>
+                                <div class="doc-line doc-line-short"></div>
+                            </div>
+                        </div>
+                        <div class="card-bottom">
+                            <span class="pdf-name">BAITAP4.PDF</span>
+                            <div class="card-actions">
+                                <button class="view-btn" data-pdf="pdfs/BaiTap4_DuongQuocHuy_25022866.pdf" data-title="WEEK 04 // BAITAP4.PDF">
+                                    <span class="btn-text">VIEW</span>
+                                    <span class="btn-arrow">[]</span>
+                                </button>
+                                <a href="pdfs/BaiTap4_DuongQuocHuy_25022866.pdf" download class="download-btn">
+                                    <span class="btn-text">DOWNLOAD</span>
+                                    <span class="btn-arrow">>>></span>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="card-geo card-geo-1" aria-hidden="true"></div>
+                        <div class="card-geo card-geo-3" aria-hidden="true"></div>
+                    </article>
+
+                    <!-- Week 5 -->
+                    <article class="assignment-card" data-week="05" data-accent="purple">
+                        <div class="card-accent-bar"></div>
+                        <div class="card-top">
+                            <span class="week-label">WEEK</span>
+                            <span class="card-status">COMPLETED</span>
+                        </div>
+                        <div class="week-number-wrap">
+                            <span class="week-number">05</span>
+                        </div>
+                        <div class="card-middle">
+                            <div class="card-topic">
+                                <span class="topic-dot"></span>
+                                <span class="topic-label">MACHINE LEARNING</span>
+                            </div>
+                            <div class="card-doc-preview">
+                                <div class="doc-line doc-line-half"></div>
+                                <div class="doc-line doc-line-full"></div>
+                                <div class="doc-line doc-line-threequarter"></div>
+                                <div class="doc-line doc-line-full"></div>
+                            </div>
+                        </div>
+                        <div class="card-bottom">
+                            <span class="pdf-name">BAITAP5.PDF</span>
+                            <div class="card-actions">
+                                <button class="view-btn" data-pdf="pdfs/BaiTap5_DuongQuocHuy_25022866.pdf" data-title="WEEK 05 // BAITAP5.PDF">
+                                    <span class="btn-text">VIEW</span>
+                                    <span class="btn-arrow">[]</span>
+                                </button>
+                                <a href="pdfs/BaiTap5_DuongQuocHuy_25022866.pdf" download class="download-btn">
+                                    <span class="btn-text">DOWNLOAD</span>
+                                    <span class="btn-arrow">>>></span>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="card-geo card-geo-2" aria-hidden="true"></div>
+                    </article>
+
+                    <!-- Week 6 -->
+                    <article class="assignment-card" data-week="06" data-accent="lime">
+                        <div class="card-accent-bar"></div>
+                        <div class="card-top">
+                            <span class="week-label">WEEK</span>
+                            <span class="card-status">COMPLETED</span>
+                        </div>
+                        <div class="week-number-wrap">
+                            <span class="week-number">06</span>
+                        </div>
+                        <div class="card-middle">
+                            <div class="card-topic">
+                                <span class="topic-dot"></span>
+                                <span class="topic-label">NEURAL NETWORKS</span>
+                            </div>
+                            <div class="card-doc-preview">
+                                <div class="doc-line doc-line-full"></div>
+                                <div class="doc-line doc-line-short"></div>
+                                <div class="doc-line doc-line-full"></div>
+                                <div class="doc-line doc-line-threequarter"></div>
+                            </div>
+                        </div>
+                        <div class="card-bottom">
+                            <span class="pdf-name">BAITAP6.PDF</span>
+                            <div class="card-actions">
+                                <button class="view-btn" data-pdf="pdfs/BaiTap6_DuongQuocHuy_25022866.pdf" data-title="WEEK 06 // BAITAP6.PDF">
+                                    <span class="btn-text">VIEW</span>
+                                    <span class="btn-arrow">[]</span>
+                                </button>
+                                <a href="pdfs/BaiTap6_DuongQuocHuy_25022866.pdf" download class="download-btn">
+                                    <span class="btn-text">DOWNLOAD</span>
+                                    <span class="btn-arrow">>>></span>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="card-geo card-geo-1" aria-hidden="true"></div>
+                    </article>
+
+                    <!-- Week 7 — Featured bottom card -->
+                    <article class="assignment-card card-featured-bottom" data-week="07" data-accent="pink">
+                        <div class="card-accent-bar"></div>
+                        <div class="card-top">
+                            <span class="week-label">WEEK</span>
+                            <span class="card-status">COMPLETED</span>
+                        </div>
+                        <div class="week-number-wrap">
+                            <span class="week-number">07</span>
+                        </div>
+                        <div class="card-middle">
+                            <div class="card-topic">
+                                <span class="topic-dot"></span>
+                                <span class="topic-label">DATA PROCESSING</span>
+                            </div>
+                            <div class="card-doc-preview">
+                                <div class="doc-line doc-line-threequarter"></div>
+                                <div class="doc-line doc-line-full"></div>
+                                <div class="doc-line doc-line-half"></div>
+                                <div class="doc-line doc-line-full"></div>
+                                <div class="doc-line doc-line-short"></div>
+                            </div>
+                        </div>
+                        <div class="card-bottom">
+                            <span class="pdf-name">BAITAP7.PDF</span>
+                            <div class="card-actions">
+                                <button class="view-btn" data-pdf="pdfs/BaiTap7_DuongQuocHuy_25022866.pdf" data-title="WEEK 07 // BAITAP7.PDF">
+                                    <span class="btn-text">VIEW</span>
+                                    <span class="btn-arrow">[]</span>
+                                </button>
+                                <a href="pdfs/BaiTap7_DuongQuocHuy_25022866.pdf" download class="download-btn">
+                                    <span class="btn-text">DOWNLOAD</span>
+                                    <span class="btn-arrow">>>></span>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="card-geo card-geo-1" aria-hidden="true"></div>
+                        <div class="card-geo card-geo-2" aria-hidden="true"></div>
+                        <div class="card-geo card-geo-3" aria-hidden="true"></div>
+                    </article>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Scroll Marquee -->
+        <section class="marquee-section" aria-hidden="true">
+            <div class="marquee-track">
+                <span class="marquee-text">ARTIFICIAL INTELLIGENCE</span>
+                <span class="marquee-divider">//</span>
+                <span class="marquee-text">DATA SCIENCE</span>
+                <span class="marquee-divider">//</span>
+                <span class="marquee-text">MACHINE LEARNING</span>
+                <span class="marquee-divider">//</span>
+                <span class="marquee-text">DEEP LEARNING</span>
+                <span class="marquee-divider">//</span>
+                <span class="marquee-text">NEURAL NETWORKS</span>
+                <span class="marquee-divider">//</span>
+                <span class="marquee-text">PYTHON</span>
+                <span class="marquee-divider">//</span>
+            </div>
+        </section>
+    </main>
+    
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-divider"></div>
+            
+            <div class="footer-content">
+                <span class="footer-copyright">© 2026 DƯƠNG QUỐC HUY // ALL RIGHTS RESERVED</span>
+                <span class="footer-credit">BUILT WITH RAW HTML + CSS + GSAP</span>
+            </div>
+            
+            <div class="footer-links">
+                <a href="https://github.com/DSLucas19" target="_blank" rel="noopener" class="footer-link" data-magnetic>GITHUB</a>
+                <a href="https://linkedin.com/in/lucasduong19" target="_blank" rel="noopener" class="footer-link" data-magnetic>LINKEDIN</a>
+            </div>
+            
+            <div class="footer-decoration" aria-hidden="true">
+                <span class="decoration-line"></span>
+            </div>
+        </div>
+    </footer>
+    
+    <!-- PDF Viewer Modal -->
+    <div class="pdf-modal" id="pdfModal" role="dialog" aria-modal="true" aria-label="PDF Viewer">
+        <div class="pdf-modal-backdrop"></div>
+        <div class="pdf-modal-content">
+            <div class="pdf-modal-header">
+                <span class="pdf-modal-title" id="pdfModalTitle">DOCUMENT</span>
+                <button class="pdf-modal-close" id="pdfModalClose" aria-label="Close viewer">
+                    <span>[ X ]</span>
+                </button>
+            </div>
+            <div class="pdf-modal-body">
+                <iframe class="pdf-iframe" id="pdfIframe" title="PDF Document"></iframe>
+            </div>
+        </div>
+    </div>
+    
+    <!-- GSAP -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    
+    <!-- Main Script -->
+    <script src="js/main.js"></script>
+</body>
+</html>
