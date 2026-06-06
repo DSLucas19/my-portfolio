@@ -275,10 +275,10 @@ function initHeroPinning() {
         opacity: 1,
         duration: 0.6
     }, '-=0.4')
-    .to('.hero-avatar-wrapper', {
+    .to('.hero-bg-avatar', {
         opacity: 1,
-        duration: 0.8
-    }, '-=0.6')
+        duration: 1.2
+    }, '-=0.8')
     .to('.hero-decoration', {
         opacity: 1,
         duration: 0.8
@@ -299,6 +299,18 @@ function initParallaxLayers() {
             start: 'top top',
             end: 'bottom top',
             scrub: 1.5
+        }
+    });
+
+    // Background avatar parallax — moves slower for depth
+    gsap.to('.hero-bg-avatar', {
+        y: -40,
+        ease: 'none',
+        scrollTrigger: {
+            trigger: '.hero',
+            start: 'top top',
+            end: 'bottom top',
+            scrub: 2
         }
     });
 
@@ -979,7 +991,7 @@ function showAllElements() {
         '.hero-subtitle',
         '.hero-cta',
         '.hero-location',
-        '.hero-avatar-wrapper',
+        '.hero-bg-avatar',
         '.hero-decoration',
         '.section-tag',
         '.about-text',
@@ -1072,6 +1084,106 @@ function initPdfModal() {
 /* ============================================================
    CONSOLE EASTER EGG
    ============================================================ */
+
+/* ============================================================
+   REFLECTIONS SECTION — GSAP SCROLLTRIGGER
+   ============================================================ */
+
+function initReflectionsAnimations() {
+    const cards = gsap.utils.toArray('.reflection-card');
+    if (!cards.length) return;
+
+    // Card entrance — fade + slide up with stagger
+    cards.forEach((card, i) => {
+        const accentColor = getComputedStyle(card).getPropertyValue('--card-accent').trim() || '#ff2a2a';
+
+        gsap.set(card, { opacity: 0, y: 50 });
+
+        ScrollTrigger.create({
+            trigger: card,
+            start: 'top 85%',
+            once: true,
+            onEnter: () => {
+                gsap.to(card, {
+                    opacity: 1,
+                    y: 0,
+                    duration: 0.8,
+                    delay: i * 0.08,
+                    ease: 'power3.out'
+                });
+
+                // Accent bar animate in
+                const bar = card.querySelector('.reflection-accent-bar');
+                if (bar) {
+                    gsap.fromTo(bar,
+                        { scaleX: 0, transformOrigin: 'left' },
+                        { scaleX: 1, duration: 0.6, delay: 0.3 + i * 0.08, ease: 'power2.out' }
+                    );
+                }
+
+                // Quote mark pulse
+                const quote = card.querySelector('.reflection-quote-mark');
+                if (quote) {
+                    gsap.fromTo(quote,
+                        { opacity: 0, scale: 0.5 },
+                        { opacity: 0.1, scale: 1, duration: 0.5, delay: 0.2 + i * 0.08, ease: 'back.out(2)' }
+                    );
+                }
+
+                // Number reveal
+                const num = card.querySelector('.reflection-number');
+                if (num) {
+                    gsap.fromTo(num,
+                        { opacity: 0, x: -20 },
+                        { opacity: 0.25, x: 0, duration: 0.5, delay: 0.15 + i * 0.08, ease: 'power2.out' }
+                    );
+                }
+            }
+        });
+    });
+
+    // Geometric parallax
+    const geos = gsap.utils.toArray('.reflection-geo');
+    geos.forEach(geo => {
+        gsap.to(geo, {
+            y: -30,
+            rotation: 15,
+            ease: 'none',
+            scrollTrigger: {
+                trigger: geo.closest('.reflection-card'),
+                start: 'top bottom',
+                end: 'bottom top',
+                scrub: 1
+            }
+        });
+    });
+
+    // Section tag line reveal
+    const sectionTag = document.querySelector('.reflections .section-tag');
+    if (sectionTag) {
+        gsap.fromTo(sectionTag,
+            { opacity: 0, x: -30 },
+            {
+                opacity: 1,
+                x: 0,
+                duration: 0.6,
+                ease: 'power2.out',
+                scrollTrigger: {
+                    trigger: '.reflections',
+                    start: 'top 80%',
+                    once: true
+                }
+            }
+        );
+    }
+}
+
+// Initialize when DOM is ready
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initReflectionsAnimations);
+} else {
+    initReflectionsAnimations();
+}
 
 console.log('%c DƯƠNG QUỐC HUY ', 'background: #ff2a2a; color: #0a0a0a; font-family: monospace; font-size: 14px; padding: 4px 8px;');
 console.log('%c AI PORTFOLIO // BRUTALIST EDITION // GSAP CINEMATIC ', 'color: #666; font-family: monospace; font-size: 10px;');
